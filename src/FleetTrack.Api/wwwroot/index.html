@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FleetTrack</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+  <script src="chart.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1>FleetTrack</h1>
+    <p id="status" role="status">Loading machines…</p>
+    <button id="open-add" type="button">Add machine</button>
+  </header>
+
+  <main>
+    <nav id="machines" aria-label="Machines"></nav>
+
+    <section id="detail" hidden>
+      <div class="title">
+        <div>
+          <h2 id="name"></h2>
+          <p id="about"></p>
+        </div>
+        <div class="meter">
+          <div id="meter" role="img"></div>
+          <span>Engine hours</span>
+        </div>
+      </div>
+
+      <ul id="alerts" aria-label="Open alerts"></ul>
+
+      <div class="charts">
+        <figure>
+          <figcaption>Fuel <strong id="fuel-now"></strong></figcaption>
+          <div id="fuel-chart"></div>
+        </figure>
+        <figure>
+          <figcaption>Coolant temperature <strong id="temp-now"></strong></figcaption>
+          <div id="temp-chart"></div>
+        </figure>
+      </div>
+      <details>
+        <summary>Show readings as a table</summary>
+        <div class="scroll">
+          <table>
+            <thead><tr><th>Time</th><th>Engine hours</th><th>Fuel %</th><th>Coolant °C</th></tr></thead>
+            <tbody id="readings"></tbody>
+          </table>
+        </div>
+      </details>
+
+      <h3>Service</h3>
+      <p id="service-text"></p>
+      <progress id="service-bar" max="100" aria-labelledby="service-text"></progress>
+      <form id="service-form">
+        <label for="notes">Work done</label>
+        <div class="inline">
+          <input id="notes" name="notes" required maxlength="500" placeholder="Oil and filter change">
+          <button type="submit">Log service</button>
+        </div>
+        <p class="error" role="alert"></p>
+      </form>
+      <ul id="services" aria-label="Service history"></ul>
+    </section>
+  </main>
+
+  <dialog id="add-dialog" aria-labelledby="add-title">
+    <form id="add-form">
+      <h2 id="add-title">Add machine</h2>
+      <label>Serial number <input name="serialNumber" required maxlength="40"></label>
+      <label>Name <input name="name" required maxlength="80"></label>
+      <label>Type
+        <select name="type">
+          <option>Tractor</option>
+          <option>Harvester</option>
+          <option>Sprayer</option>
+        </select>
+      </label>
+      <label>Engine hours <input name="engineHours" type="number" min="0" max="100000" step="0.01" required></label>
+      <label>Engine hours at last service <input name="lastServiceHours" type="number" min="0" max="100000" step="0.01" required></label>
+      <label>Service every (hours) <input name="serviceIntervalHours" type="number" min="1" max="10000" value="250" required></label>
+      <p class="error" role="alert"></p>
+      <div class="inline end">
+        <button type="button" class="quiet" id="close-add">Cancel</button>
+        <button type="submit">Add machine</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

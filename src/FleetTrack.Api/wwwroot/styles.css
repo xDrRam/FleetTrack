@@ -1,0 +1,108 @@
+@font-face { font-family: Barlow; font-weight: 400; src: url(fonts/barlow-400.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: Barlow; font-weight: 600; src: url(fonts/barlow-600.woff2) format("woff2"); font-display: swap; }
+
+:root {
+  color-scheme: light;
+  --field: #e6edf0;
+  --panel: #ffffff;
+  --ink: #1c2f3a;
+  --soft-ink: #526570;
+  --line: #c6d3d9;
+  --blue: #1f6391;
+  --critical: #b3261e;
+  --critical-tint: #fbeae8;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--field); color: var(--ink); font: 400 1rem/1.45 Barlow, system-ui, sans-serif; }
+h1, h2, h3, p, ul, figure { margin: 0; }
+h1 { font-size: 1.5rem; }
+h2 { font-size: 1.75rem; line-height: 1.15; }
+h3 { font-size: 1.15rem; margin-top: 2rem; }
+ul { padding: 0; list-style: none; }
+
+header { display: flex; align-items: center; gap: .5rem 1.25rem; flex-wrap: wrap; padding: 1rem 1.5rem; }
+header p { color: var(--soft-ink); margin-right: auto; }
+
+main { display: grid; grid-template-columns: 19rem minmax(0, 1fr); min-height: calc(100vh - 4.5rem); }
+#machines { padding-bottom: 1.5rem; }
+#detail { background: var(--panel); padding: 2rem; border-top-left-radius: 1.25rem; }
+
+/* Machine list: the selected row joins the white panel next to it. */
+.machine { display: grid; grid-template-columns: 1fr auto; gap: .1rem .75rem; width: 100%; padding: .85rem 1.5rem;
+  border: 0; border-radius: 0; background: none; color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
+.machine:hover { background: #d9e3e8; }
+.machine[aria-current] { background: var(--panel); }
+.machine b { font-weight: 600; }
+.machine .small { color: var(--soft-ink); font-size: .9rem; }
+.machine .flag { color: var(--critical); font-size: .9rem; font-weight: 600; }
+
+.title { display: flex; justify-content: space-between; align-items: flex-start; gap: 1.25rem; flex-wrap: wrap; }
+#about, .meter span { color: var(--soft-ink); }
+
+/* Looks like the mechanical hour meter on a tractor: the last wheel counts tenths. */
+#meter { display: flex; gap: 2px; padding: 5px; background: var(--ink); border-radius: 6px; }
+#meter i { width: 1.7rem; padding: .3rem 0; border-radius: 2px; background: linear-gradient(#22333d, #435966 50%, #22333d);
+  color: #fff; font: 600 1.5rem/1 Barlow, sans-serif; text-align: center; }
+#meter i:last-child { background: linear-gradient(#d3dbdf, #fff 50%, #d3dbdf); color: var(--ink); }
+.meter span { font-size: .9rem; }
+
+#alerts li { margin-top: .5rem; padding: .6rem .9rem; border-radius: 6px; background: var(--critical-tint); color: var(--critical); font-weight: 600; }
+#alerts li:first-child { margin-top: 1.25rem; }
+
+.charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 2rem; margin: 1.75rem 0 1rem; }
+figure { min-width: 0; }
+figcaption { display: flex; justify-content: space-between; align-items: baseline; }
+figcaption strong { font-size: 1.35rem; font-weight: 600; }
+.chart { position: relative; height: 190px; }
+.chart svg { display: block; width: 100%; height: 100%; touch-action: pan-y; }
+.chart text { fill: var(--soft-ink); font-size: 12px; }
+.chart .grid { stroke: var(--line); }
+.chart .limit { stroke: var(--critical); stroke-dasharray: 5 4; }
+.chart .series { fill: none; stroke: var(--blue); stroke-width: 2; stroke-linejoin: round; }
+.chart .cursor { stroke: var(--soft-ink); }
+.chart .dot { fill: var(--blue); stroke: var(--panel); stroke-width: 2; }
+.tip { position: absolute; top: 0; padding: .25rem .5rem; border-radius: 4px; background: var(--ink); color: #fff;
+  font-size: .85rem; white-space: nowrap; pointer-events: none; }
+.empty { color: var(--soft-ink); padding-top: 4rem; text-align: center; }
+
+summary { color: var(--blue); cursor: pointer; }
+.scroll { max-height: 16rem; overflow: auto; margin-top: .5rem; }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th, td { padding: .3rem .5rem; border-bottom: 1px solid var(--line); text-align: right; }
+th:first-child, td:first-child { text-align: left; }
+th { position: sticky; top: 0; background: var(--panel); font-weight: 600; }
+
+progress { appearance: none; display: block; width: 100%; height: .6rem; margin: .5rem 0 1.25rem; border: 0; border-radius: 3px; overflow: hidden; background: var(--field); }
+progress::-webkit-progress-bar { background: var(--field); }
+progress::-webkit-progress-value { background: var(--blue); }
+progress::-moz-progress-bar { background: var(--blue); }
+progress.due::-webkit-progress-value { background: var(--critical); }
+progress.due::-moz-progress-bar { background: var(--critical); }
+
+label { display: block; font-weight: 600; }
+input, select { width: 100%; padding: .55rem .7rem; border: 1px solid #81939d; border-radius: 6px; background: #fff; color: var(--ink); font: inherit; }
+button { padding: .55rem 1rem; border: 1px solid var(--blue); border-radius: 6px; background: var(--blue); color: #fff; font: 600 1rem Barlow, sans-serif; white-space: nowrap; cursor: pointer; }
+button:hover { background: #174d72; }
+button.quiet { background: none; color: var(--blue); }
+button:disabled { opacity: .6; cursor: wait; }
+:focus-visible { outline: 3px solid #e09b1a; outline-offset: 2px; }
+.inline { display: flex; gap: .6rem; margin-top: .25rem; }
+.end { justify-content: flex-end; }
+.error { color: var(--critical); }
+#services li { display: flex; justify-content: space-between; gap: 1rem; padding: .6rem 0; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+#services span { flex: none; color: var(--soft-ink); }
+
+dialog { width: min(26rem, calc(100vw - 2rem)); padding: 1.5rem; border: 0; border-radius: 12px; color: var(--ink); }
+dialog::backdrop { background: rgb(28 47 58 / .55); }
+dialog label { margin-top: .75rem; }
+dialog .inline { margin-top: 1rem; }
+
+@media (max-width: 760px) {
+  header { padding: 1rem; }
+  main { display: block; }
+  #machines { display: flex; gap: .25rem; overflow-x: auto; padding: 0 1rem; }
+  .machine { flex: 0 0 14rem; padding: .75rem 1rem; border-radius: 10px 10px 0 0; }
+  #detail { padding: 1.25rem 1rem 2rem; border-radius: 0; }
+}

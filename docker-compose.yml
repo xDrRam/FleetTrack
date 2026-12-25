@@ -1,0 +1,31 @@
+services:
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: fleettrack
+      MYSQL_USER: fleettrack
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?Copy .env.example to .env first}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Copy .env.example to .env first}
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      # Uses TCP because the temporary server that runs during first setup only has a socket.
+      test: ["CMD-SHELL", "mysql -h 127.0.0.1 -u fleettrack -p\"$$MYSQL_PASSWORD\" -e 'SELECT 1' fleettrack"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  api:
+    build: .
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment:
+      ConnectionStrings__Default: "Server=mysql;Database=fleettrack;User ID=fleettrack;Password=${MYSQL_PASSWORD}"
+      DemoData: "true"
+      Simulator__Enabled: "true"
+    ports:
+      - "127.0.0.1:8080:8080"
+
+volumes:
+  mysql_data:
